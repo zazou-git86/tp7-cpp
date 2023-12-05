@@ -5,6 +5,7 @@
 #define CITY_H
 #include <iostream>
 #include <vector>
+#include <functional>
 using namespace std; 
 
 struct City{
@@ -18,7 +19,9 @@ ostream& operator<<(ostream& output, const City& city){
 }
 
 using cities = vector<City>; 
+using cityPredicate = function<bool(const City&)>; 
 
 cities FindCity(const string& filename); 
+cities select (const cities& c, const cityPredicate& cp);
 
 #endif

@@ -3,6 +3,8 @@
 
 #include <iostream>
 #include <fstream>
+#include <iterator>
+#include <algorithm>
 using namespace std;
 #include "city.h"
 
@@ -19,6 +21,22 @@ cities FindCity(const string& filename){
         towns.push_back(c); 
     }
     return towns; 
+}
+
+cities select (const cities& c, const cityPredicate& cp){
+    cities vec;
+    for(vector<City>::iterator it = c.begin(); it!= c.end(); ++it){
+        if (cp(*it)){
+            vec.push_back(*it);
+        }
+    }
+    return vec; 
+}
+
+cities select2 (const cities& c, const cityPredicate& cp){
+    cities vec2;
+    copy_if(c.begin(), c.end(), back_inserter(vec2), cp );
+    return vec2;
 }
 
 int main(){
