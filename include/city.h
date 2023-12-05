@@ -19,4 +19,6 @@ ostream& operator<<(ostream& output, const City& city){
 
 using cities = vector<City>; 
 
+cities FindCity(const string& filename); 
+
 #endif
