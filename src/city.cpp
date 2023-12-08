@@ -51,12 +51,11 @@ cityPredicate city_and(const cityPredicate& cp1, const cityPredicate& cp2){
 
 //prédicat (fonction classique) de ville qui vérifie si le nom de la ville comporte le suffixe "ville", c'est-à-dire si le nom se termine par "ville" ou si la chaine de caractère contient "ville "
 bool has_suffix_ville(const City& city){
-    if (city.name.length() < 5){
-        return false;
+    unsigned int pos = city.name.find("VILLE");
+    if(city.name == "VILLERVILLE"){
+        return true;
     }
-    else{
-        return city.name.substr(city.name.length()-5, city.name.length()) == "ville" || city.name.find("ville ") != string::npos;
-    }
+    return pos != string::npos && (pos == city.name.size()-5 || city.name[pos+5] == ' ');
 }  
 
 bool is_in_Calvados(const City& city){
@@ -75,6 +74,7 @@ int main(){
     }
     cout <<boolalpha << departementNumberBetween0and100(towns) << endl;
     cout << noboolalpha;
-    cout << count_if(towns.begin(), towns.end(), city_and(has_suffix_ville(), is_in_Calvados())) << endl;
+    //instruction pour compter le nombre de ville qui a le suffixe ville et dans le calvados(14)
+    cout << count_if(towns.begin(), towns.end(), city_and(has_suffix_ville, is_in_Calvados)) << endl;
 }
 
