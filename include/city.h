@@ -29,4 +29,5 @@ cities select (const cities& c, const cityPredicate& cp);
 bool departementNumberBetween0and100(const cities& c);
 bool has_suffix_ville(const City& city);
 bool is_in_Calvados(const City& city);
+void count_ville(const cities& c);
 #endif

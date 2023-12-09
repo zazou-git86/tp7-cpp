@@ -4,6 +4,8 @@
 #include <iostream>
 #include <fstream>
 #include <iterator>
+#include <vector>
+#include <map>
 #include <algorithm>
 using namespace std;
 #include "city.h"
@@ -62,6 +64,15 @@ bool is_in_Calvados(const City& city){
     return city.departementNumber(city.zipCode) == 14;
 }
 
+//compter le nombres de ville en "VILLE" dans chaque département à l'aide d'un tableau associatif, de l'algorithme std::for_each et d'une fonction lambda.
+void count_ville(const cities& c){
+    map<int, int> m;
+    for_each(c.begin(), c.end(), [&m](const City& city){if(has_suffix_ville(city)){m[city.departementNumber(city.zipCode)]++;}});
+    for(map<int, int>::iterator it = m.begin(); it!= m.end(); ++it){
+        cout << it->first << " " << it->second << endl;
+    }
+}
+
 int main(){
     City town; 
     cities towns; 
@@ -69,12 +80,13 @@ int main(){
     town.zipCode = 14000;
     cout << town;  
     towns = FindCity("villes.csv");
-    for (vector<City>::iterator it = towns.begin(); it!= towns.end(); ++it){
+   /*for (vector<City>::iterator it = towns.begin(); it!= towns.end(); ++it){
         cout << *it;
     }
     cout <<boolalpha << departementNumberBetween0and100(towns) << endl;
-    cout << noboolalpha;
+    cout << noboolalpha;*/
     //instruction pour compter le nombre de ville qui a le suffixe ville et dans le calvados(14)
-    cout << count_if(towns.begin(), towns.end(), city_and(has_suffix_ville, is_in_Calvados)) << endl;
+    //cout << count_if(towns.begin(), towns.end(), city_and(has_suffix_ville, is_in_Calvados)) << endl;
+    count_ville(towns);
 }
 
